@@ -5,6 +5,7 @@ import java.util.List;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
+import app.cookyourbooks.model.Recipe;
 
 import org.jspecify.annotations.Nullable;
 
@@ -67,7 +68,7 @@ public interface SearchViewModel {
    * The search results. You choose the entry type. Each entry should expose the recipe's ID and
    * title.
    */
-  ObservableList<?> resultsProperty();
+  ObservableList<Recipe> resultsProperty();
 
   /**
    * The list of active ingredient filter terms. These are user-entered strings, not a fixed list.
@@ -126,6 +127,10 @@ public interface SearchViewModel {
    * NavigationService}).
    */
   void navigateToSelectedResult();
+
+  void search(); // Exposed for testing; the ViewModel should also call this internally after debounce
+
+  void selectResult(String resultId); // Exposed for testing; the View should call this when a result is clicked
 
   // ──────────────────────────────────────────────────────────────────────────
   // Non-JavaFX accessors (for grading tests)

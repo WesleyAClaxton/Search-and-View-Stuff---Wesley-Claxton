@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
+
+<VBox xmlns:fx = "http://javafx.com/fxml"
+    fx:id = "search-view"
+    spacing = "8"
+    stylesheets = "@../css/cookyourbooks.css"
+    styleClass = "search-view">
+<HBox>
+    <TextField fx:id = "searchField" promptText = "Search recipes..."/>
+    <ProgressIndicator fx:id = "searchProgress" visible ="true"/>
+</HBox>
+<TextField fx:id = "searchTags" promptText = "Add ingredient filters..." editable = "false"/>
+<FlowPane fx:id = "ingredientTags" hgap = "4" vgap = "4">
+    <Label text = "Filter by tags:" styleClass = "search-tags-label"/>
+    <!-- Tag checkboxes will be added here dynamically -->
+</FlowPane>
+<Label fx:id = "searchStatus" text = "" styleClass = "search-status"/>
+<ListView fx:id = "searchResultsList" styleClass = "search-results-list"/>
+</VBox>

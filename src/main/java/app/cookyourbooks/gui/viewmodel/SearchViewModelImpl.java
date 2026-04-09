@@ -101,6 +101,10 @@ public class SearchViewModelImpl implements SearchViewModel {
         debounceExecutor.schedule(this::search, 300, java.util.concurrent.TimeUnit.MILLISECONDS);
   }
 
+  public void selectResult(String resultId) {
+    this.resultId = resultId;
+  }
+
   public void addIngredientFilter(String ingredient) {
     ingredients.add(ingredient);
     search();
