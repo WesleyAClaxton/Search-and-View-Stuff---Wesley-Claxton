@@ -5,9 +5,10 @@ import java.util.List;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
-import app.cookyourbooks.model.Recipe;
 
 import org.jspecify.annotations.Nullable;
+
+import app.cookyourbooks.model.Recipe;
 
 /**
  * ViewModel interface for the Search &amp; Filter feature.
@@ -128,9 +129,12 @@ public interface SearchViewModel {
    */
   void navigateToSelectedResult();
 
-  void search(); // Exposed for testing; the ViewModel should also call this internally after debounce
+  void search(); // Exposed for testing; the ViewModel should also call this internally after
 
-  void selectResult(String resultId); // Exposed for testing; the View should call this when a result is clicked
+  // debounce
+
+  void selectResult(
+      String resultId); // Exposed for testing; the View should call this when a result is clicked
 
   // ──────────────────────────────────────────────────────────────────────────
   // Non-JavaFX accessors (for grading tests)

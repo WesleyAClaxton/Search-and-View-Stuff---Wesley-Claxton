@@ -8,21 +8,22 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.Button?>
 
-<VBox xmlns:fx = "http://javafx.com/fxml"
-    fx:id = "search-view"
-    spacing = "8"
-    stylesheets = "@../css/cookyourbooks.css"
-    styleClass = "search-view">
+<VBox xmlns:fx="http://javafx.com/fxml"
+    fx:id="searchView"
+    spacing="8"
+    stylesheets="@/css/cookyourbooks.css">
 <HBox>
-    <TextField fx:id = "searchField" promptText = "Search recipes..."/>
-    <ProgressIndicator fx:id = "searchProgress" visible ="true"/>
+    <TextField fx:id="searchField" promptText="Search recipes..."/>
+    <ProgressIndicator fx:id="searchProgress"/>
 </HBox>
-<TextField fx:id = "searchTags" promptText = "Add ingredient filters..." editable = "false"/>
-<FlowPane fx:id = "ingredientTags" hgap = "4" vgap = "4">
-    <Label text = "Filter by tags:" styleClass = "search-tags-label"/>
+<TextField fx:id="searchTags" promptText="Add ingredient filters..."/>
+<FlowPane fx:id="ingredientTags" hgap="4" vgap="4">
+    <Label text="Filter by tags:" styleClass="search-tags-label"/>
     <!-- Tag checkboxes will be added here dynamically -->
 </FlowPane>
-<Label fx:id = "searchStatus" text = "" styleClass = "search-status"/>
-<ListView fx:id = "searchResultsList" styleClass = "search-results-list"/>
+<Button fx:id="clearFiltersButton" text="Clear Filters"/>
+<Label fx:id="searchStatus" text="" styleClass="search-status"/>
+<ListView fx:id="searchResults" styleClass="search-results-list"/>
 </VBox>

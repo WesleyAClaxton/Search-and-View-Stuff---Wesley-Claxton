@@ -14,6 +14,8 @@ import org.slf4j.LoggerFactory;
 
 import app.cookyourbooks.CybLibrary;
 import app.cookyourbooks.gui.view.MainViewController;
+import app.cookyourbooks.gui.view.SearchViewController;
+import app.cookyourbooks.gui.viewmodel.SearchViewModelImpl;
 import app.cookyourbooks.services.LibrarianServiceImpl;
 
 /**
@@ -35,8 +37,6 @@ import app.cookyourbooks.services.LibrarianServiceImpl;
  * </ol>
  *
  * <h2>Adding your feature</h2>
- *
- * <p>Find the TODO comments below and follow the pattern to wire your ViewModel and View.
  */
 public class CookYourBooksGuiApp extends Application {
 
@@ -82,8 +82,18 @@ public class CookYourBooksGuiApp extends Application {
     // TODO: Wire Library View (use librarianService)
     // TODO: Wire Recipe Editor
     // TODO: Wire Import Interface
-    // TODO: Wire Search & Filter (teams of 4 only)
 
+    var searchVm = new SearchViewModelImpl(navigationService, librarianService);
+
+    try {
+      FXMLLoader searchLoader = new FXMLLoader(getClass().getResource("/fxml/SearchView.fxml"));
+      searchLoader.setController(new SearchViewController(searchVm));
+      Parent searchView = searchLoader.load();
+
+      mainController.setViewNode(NavigationService.View.SEARCH, searchView);
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to load SearchView.fxml", e);
+    }
     // ── 6. Load the main layout and show the window ──
     try {
       FXMLLoader mainLoader = new FXMLLoader(getClass().getResource("/fxml/MainView.fxml"));

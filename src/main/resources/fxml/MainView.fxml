@@ -16,7 +16,8 @@
 -->
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             stylesheets="@../css/cookyourbooks.css"
-            styleClass="root-pane">
+            styleClass="root-pane"
+            fx:controller="app.cookyourbooks.gui.view.MainViewController">
 
     <!-- Sidebar navigation -->
     <left>
